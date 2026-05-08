@@ -1,0 +1,14 @@
+{
+    "name": "davmixcool/php-sentiment-analyzer",
+    "description": "PHP Sentiment Analyzer is a lexicon and rule-based sentiment analysis tool (VADER).",
+    "type": "library",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Sentiment\\": "src/"
+        }
+    },
+    "require": {
+        "php": ">=7.0"
+    }
+}

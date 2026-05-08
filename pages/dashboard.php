@@ -115,9 +115,9 @@ include '_navbar.php';
                     <?php if (empty($recentOrders)): ?>
                         <tr><td colspan="7" class="text-center text-muted py-4">No orders yet.</td></tr>
                     <?php else: ?>
-                        <?php foreach ($recentOrders as $order): ?>
+                        <?php $rowNum = 0; foreach ($recentOrders as $order): $rowNum++; ?>
                         <tr>
-                            <td><strong>#<?= $order['order_id'] ?></strong></td>
+                            <td><strong>#<?= $rowNum ?></strong></td>
                             <td><?= htmlspecialchars($order['customer_name']) ?></td>
                             <td><?= htmlspecialchars($order['product_name']) ?></td>
                             <td>₱<?= number_format($order['total_amount'], 2) ?></td>

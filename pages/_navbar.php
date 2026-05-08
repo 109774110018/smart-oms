@@ -125,6 +125,9 @@ $currentPage = basename($_SERVER['PHP_SELF'], '.php');
         <a href="reports.php" class="nav-link <?= $currentPage === 'reports' ? 'active' : '' ?>">
             <i class="bi bi-bar-chart-line"></i> Reports
         </a>
+        <a href="ml_dashboard.php" class="nav-link <?= $currentPage === 'ml_dashboard' ? 'active' : '' ?>">
+            <i class="bi bi-cpu"></i> ML Dashboard
+        </a>
     </nav>
 
     <?php if ($_SESSION['role'] === 'admin'): ?>
@@ -151,32 +154,30 @@ $currentPage = basename($_SERVER['PHP_SELF'], '.php');
             <strong><?= htmlspecialchars($_SESSION['full_name'] ?? 'User') ?></strong>
             <small><?= ucfirst($_SESSION['role'] ?? 'staff') ?></small>
         </div>
-        
         <button onclick="document.getElementById('logoutModal').style.display='flex'" class="btn btn-logout">
             <i class="bi bi-box-arrow-left me-1"></i>Logout
         </button>
 
-        <!-- Logout Confirmation Modal -->
-        <div id="logoutModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:9999; align-items:center; justify-content:center;">
-            <div style="background:#fff; border-radius:16px; padding:2rem; width:100%; max-width:360px; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,0.2);">
-                <div style="width:60px;height:60px;background:#e8f0fa;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;">
-                    <i class="bi bi-box-arrow-right" style="font-size:1.6rem;color:#5B8DB8;"></i>
-                </div>
-                <h5 style="font-family:Syne,sans-serif;font-weight:800;margin-bottom:0.4rem;">Log Out</h5>
-                <p style="color:#888;font-size:0.9rem;margin-bottom:1.5rem;">Are you sure you want to log out of SmartOMS?</p>
-                <div style="display:flex;gap:0.75rem;justify-content:center;">
-                    <button onclick="document.getElementById('logoutModal').style.display='none'"
-                            style="flex:1;padding:0.6rem;border:2px solid #ddd;border-radius:8px;background:#fff;font-weight:600;cursor:pointer;">
-                        Cancel
-                    </button>
-                    <a href="../logout.php"
-                    style="flex:1;padding:0.6rem;border:none;border-radius:8px;background:#5B8DB8;color:#fff;font-weight:600;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:0.4rem;">
-                        <i class="bi bi-box-arrow-right"></i> Yes, Log Out
-                    </a>
-                </div>
-            </div>
+<!-- Logout Confirmation Modal -->
+<div id="logoutModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:9999; align-items:center; justify-content:center;">
+    <div style="background:#fff; border-radius:16px; padding:2rem; width:100%; max-width:360px; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,0.2);">
+        <div style="width:60px;height:60px;background:#e8f0fa;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;">
+            <i class="bi bi-box-arrow-right" style="font-size:1.6rem;color:#5B8DB8;"></i>
         </div>
-
+        <h5 style="font-family:Syne,sans-serif;font-weight:800;margin-bottom:0.4rem;">Log Out</h5>
+        <p style="color:#888;font-size:0.9rem;margin-bottom:1.5rem;">Are you sure you want to log out of SmartOMS?</p>
+        <div style="display:flex;gap:0.75rem;justify-content:center;">
+            <button onclick="document.getElementById('logoutModal').style.display='none'"
+                    style="flex:1;padding:0.6rem;border:2px solid #ddd;border-radius:8px;background:#fff;font-weight:600;cursor:pointer;">
+                Cancel
+            </button>
+            <a href="../logout.php"
+               style="flex:1;padding:0.6rem;border:none;border-radius:8px;background:#5B8DB8;color:#fff;font-weight:600;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:0.4rem;">
+                <i class="bi bi-box-arrow-right"></i> Yes, Log Out
+            </a>
+        </div>
+    </div>
+</div>
     </div>
 </aside>
 

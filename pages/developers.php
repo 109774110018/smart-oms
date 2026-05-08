@@ -16,27 +16,27 @@ $developers = [
         'role'    => 'Lead Developer / Backend',
         'tasks'   => ['Database design', 'Auth system', 'Order.php class', 'Reports page'],
         'github'  => 'https://github.com/',
-        'initials'=> 'M1',
+        'initials'=> 'JM',
         'color'   => '#C4874A',
-        'photo'   => '../img/julian.jpg',
+        'photo'   => '../assets/img/julian.jpg',
     ],
     [
         'name'    => 'Lebrone Angelo C. Aramil',
         'role'    => 'Frontend Developer / UI',
         'tasks'   => ['Bootstrap UI', 'Dashboard', 'Customer management', 'About page'],
         'github'  => 'https://github.com/',
-        'initials'=> 'M2',
+        'initials'=> 'LA',
         'color'   => '#4361ee',
-        'photo'   => '../img/lebrone.jpg',
+        'photo'   => '../assets/img/lebrone.jpg',
     ],
     [
         'name'    => 'David Jamil C. Esteban',
         'role'    => 'Full Stack / Deployment',
         'tasks'   => ['XAMPP setup', 'InfinityFree deployment', 'GitHub management', 'Canva presentation'],
         'github'  => 'https://github.com/',
-        'initials'=> 'M3',
+        'initials'=> 'DE',
         'color'   => '#2ecc71',
-        'photo'   => '../img/david.jpg',
+        'photo'   => '../assets/img/david.jpg',
     ],
 ];
 // ─────────────────────────────────────────────────────────────────
@@ -47,6 +47,7 @@ include '_navbar.php';
 
 <div class="page-header text-center mb-5">
     <h1><i class="bi bi-code-slash me-2" style="color:#C4874A;"></i>Meet the Developers</h1>
+    <p>ITEL 203 – Group Performance Task #2 &nbsp;|&nbsp; Section: _______ &nbsp;|&nbsp; <?= date('Y') ?></p>
 </div>
 
 <div class="row g-4 justify-content-center">
@@ -54,19 +55,17 @@ include '_navbar.php';
     <div class="col-md-6 col-lg-4">
         <div class="card h-100 text-center">
             <div class="card-body p-4">
-               
-             <!-- Avatar circle -->
+                <!-- Avatar -->
                 <?php if (!empty($dev['photo'])): ?>
                     <img src="<?= htmlspecialchars($dev['photo']) ?>"
-                        class="mx-auto mb-3 rounded-circle d-block"
-                        style="width:80px; height:80px; object-fit:cover;">
+                         class="mx-auto mb-3 rounded-circle d-block"
+                         style="width:80px;height:80px;object-fit:cover;border:3px solid <?= $dev['color'] ?>;">
                 <?php else: ?>
                     <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle"
-                        style="width:80px;height:80px;background:<?= $dev['color'] ?>;font-family:Syne,sans-serif;font-size:1.6rem;font-weight:800;color:#fff;">
+                         style="width:80px;height:80px;background:<?= $dev['color'] ?>;font-family:Syne,sans-serif;font-size:1.6rem;font-weight:800;color:#fff;">
                         <?= $dev['initials'] ?>
                     </div>
                 <?php endif; ?>
-
                 <h5 class="fw-bold mb-1" style="font-family:Syne,sans-serif;"><?= htmlspecialchars($dev['name']) ?></h5>
                 <span class="badge mb-3" style="background:<?= $dev['color'] ?>;"><?= htmlspecialchars($dev['role']) ?></span>
                 <hr>
@@ -95,6 +94,7 @@ include '_navbar.php';
         <h6 class="fw-bold mb-2" style="font-family:Syne,sans-serif;">Course Information</h6>
         <p class="text-muted mb-1">ITEL 203 – Web Systems and Technologies</p>
         <p class="text-muted mb-1">Group Performance Task #2: Secure OOP PHP Web Application with Relational Database</p>
+        <p class="text-muted mb-0">Academic Year <?= date('Y') ?></p>
     </div>
 </div>
 
